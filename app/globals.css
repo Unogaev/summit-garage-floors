@@ -1,3 +1,15 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-bone font-sans text-ink antialiased; }
+
+@layer components {
+  .eyebrow { @apply mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-sea; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c9432b]; }
+  .btn-wa { @apply inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-white transition hover:bg-[#1ebe5a]; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3 font-semibold text-ink; }
+}

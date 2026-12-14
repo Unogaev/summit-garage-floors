@@ -1,52 +1,22 @@
+import { SITE } from "../lib/site";
+import { SERVICES } from "../lib/services";
+import { AREAS } from "../lib/areas";
+
 export default function sitemap() {
-  return [
-    {
-      url: "https://www.summitgaragefloors.com",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/garage-floor-coating-bozeman-mt",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/garage-floor-coating-whitefish-mt",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/garage-floor-coating-big-sky-mt",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/polyaspartic-vs-epoxy-montana",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/how-to-care-for-garage-floor-coating",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://www.summitgaragefloors.com/blog/garage-floor-coating-faq",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+  const pairs = [
+    ["/es", "/en", 1],
+    ["/es/areas", "/en/areas", 0.6],
+    ...SERVICES.map((s) => [`/es/${s.slug.es}`, `/en/${s.slug.en}`, 0.9]),
+    ...AREAS.map((a) => [`/es/areas/${a.slug}`, `/en/areas/${a.slug}`, 0.8]),
   ];
+  const now = new Date();
+  return pairs.flatMap(([es, en, priority]) =>
+    [es, en].map((p) => ({
+      url: `${SITE.url}${p}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority,
+      alternates: { languages: { "es-US": `${SITE.url}${es}`, "en-US": `${SITE.url}${en}` } },
+    }))
+  );
 }
