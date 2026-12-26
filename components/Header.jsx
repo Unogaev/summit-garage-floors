@@ -11,6 +11,7 @@ export default function Header({ lang, altHref, nav, cta, switchLabel, phone, ph
     [nav.finishes, `${base}#acabados`],
     [nav.prices, `${base}#precios`],
     [nav.areas, `${base}#zonas`],
+    [nav.blog, `${base}/blog`],
     [nav.faq, `${base}#faq`],
   ];
   return (

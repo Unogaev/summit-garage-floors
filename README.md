@@ -9,6 +9,10 @@ Next.js 14 + Tailwind, всё статическое (SSG). Деплой на Ve
 - `lib/areas.js`: города. Добавили город = появились /es/areas/... и /en/areas/..., sitemap, ссылки
 - `public/finishes/`: картинки финишей. Реальные фото работ кладите сюда с простыми английскими именами
 
+## Статьи (блог)
+- `lib/posts.js`: 4 статьи ES/EN, /es/blog/... и /en/blog/...
+- Аналитика: `NEXT_PUBLIC_GA_ID` (Google Analytics), `NEXT_PUBLIC_GSC_VERIFICATION` (Search Console)
+
 ## URL
 - `/` → `/es` (испанский по умолчанию), `/en`: английский
 - `/es/pisos-de-garaje`, `/es/epoxico-metalico`, `/es/pisos-comerciales` (+ английские аналоги)
